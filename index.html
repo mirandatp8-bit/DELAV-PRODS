@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delav Prods | Home</title>
+    <link rel="stylesheet" href="css/main.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+    <!------------------------------ENCABEZADO------------------------------------>
+    <header class="header">
+        <h1 class="header__title">
+            <a class="header__logo" href="index.html">
+                <img class="header__logo-img" src="images/logoblanco.png" alt="Delav Prods">
+            </a>
+        </h1>
+
+        <!--------------------------Enlaces del encabezado-------------------------->
+
+        <nav class="menu">
+            <ul class="menu__list">
+
+                <li class="menu__item">
+                    <a class="menu__link menu__link--active" href="index.html">Home</a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="projects.html">Projects</a>
+                </li>
+
+                <li class="menu__item">
+                    <a class="menu__link" href="services.html">Services</a>
+                </li>
+
+                <li class="menu__item">
+                    <a class="menu__link" href="aboutme.html">About me</a>
+                </li>
+
+                <li class="menu__item">
+                    <a class="menu__link" href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-------------------------CONTENIDO PRINCIPAL: Carrusel de Codepen  ----------------------------------->
+    <main class="main">
+
+        <section class="carrusel">
+
+            <!-- Como interruptores para marcar la foto que se ve -->
+            <input class="carrusel__radio" type="radio" name="carrusel" id="carrusel-auto" checked>
+            <input class="carrusel__radio" type="radio" name="carrusel" id="carrusel-1">
+            <input class="carrusel__radio" type="radio" name="carrusel" id="carrusel-2">
+            <input class="carrusel__radio" type="radio" name="carrusel" id="carrusel-3">
+            <input class="carrusel__radio" type="radio" name="carrusel" id="carrusel-4">
+
+            <!-- Solo deja ver una foto -->
+            <div class="carrusel__viewport">
+
+                <div class="carrusel__track">
+
+                    <!------------------------ Imagen 1 del carrusel ----------------------------->
+                    <article class="carrusel__slide">
+                        <a class="carrusel__link" href="projects.html">
+                            <img class="carrusel__img" src="images/slide1.jpg" alt="Mesa con plato de comida y cubiertos">
+                            <div class="carrusel__info">
+                                <h2 class="carrusel__title">Trevor Jackson | Music video</h2>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!------------------------ Imagen 2 del carrusel ----------------------------->
+                    <article class="carrusel__slide">
+                        <a class="carrusel__link" href="projects.html">
+                            <img class="carrusel__img" src="images/slide2.jpg" alt="Pareja brindando en un barco al atardecer">
+                            <div class="carrusel__info">
+                                <h2 class="carrusel__title">Ronin | Promotional video</h2>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!------------------------ Imagen 3 del carrusel ----------------------------->
+                    <article class="carrusel__slide">
+                        <a class="carrusel__link" href="projects.html">
+                            <img class="carrusel__img" src="images/slide3.jpg" alt="Perro tumbado en la hierba">
+                            <div class="carrusel__info">
+                                <h2 class="carrusel__title">Javi & Chema | Wedding</h2>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!------------------------ Imagen 4 del carrusel ----------------------------->
+                    <article class="carrusel__slide">
+                        <a class="carrusel__link" href="projects.html">
+                            <img class="carrusel__img" src="images/slide4.jpg" alt="Perro tumbado en la hierba">
+                            <div class="carrusel__info">
+                                <h2 class="carrusel__title">Calan | Campaign: Yuzu</h2>
+                            </div>
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+            <!-- Fin de la ventana -->
+
+            <!-- Flechas y rayitas de debajo -->
+            <div class="carrusel__controls">
+
+                <!-- Flechas de "anterior": hay una por foto y solo se ve la que toca -->
+                <div class="carrusel__arrows">
+                    <label class="carrusel__button carrusel__button--en1" for="carrusel-4" aria-label="Proyecto anterior">←</label>
+                    <label class="carrusel__button carrusel__button--en2" for="carrusel-1" aria-label="Proyecto anterior">←</label>
+                    <label class="carrusel__button carrusel__button--en3" for="carrusel-2" aria-label="Proyecto anterior">←</label>
+                    <label class="carrusel__button carrusel__button--en4" for="carrusel-3" aria-label="Proyecto anterior">←</label>
+                </div>
+
+                <!-- Rayitas: cada una lleva a su foto -->
+                <div class="carrusel__dots">
+                    <label class="carrusel__dot" for="carrusel-1" aria-label="Proyecto 1"></label>
+                    <label class="carrusel__dot" for="carrusel-2" aria-label="Proyecto 2"></label>
+                    <label class="carrusel__dot" for="carrusel-3" aria-label="Proyecto 3"></label>
+                    <label class="carrusel__dot" for="carrusel-4" aria-label="Proyecto 4"></label>
+                </div>
+
+                <!-- Flechas de "siguiente": igual que las de anterior -->
+                <div class="carrusel__arrows">
+                    <label class="carrusel__button carrusel__button--en1" for="carrusel-2" aria-label="Proyecto siguiente">→</label>
+                    <label class="carrusel__button carrusel__button--en2" for="carrusel-3" aria-label="Proyecto siguiente">→</label>
+                    <label class="carrusel__button carrusel__button--en3" for="carrusel-4" aria-label="Proyecto siguiente">→</label>
+                    <label class="carrusel__button carrusel__button--en4" for="carrusel-1" aria-label="Proyecto siguiente">→</label>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+
+        <p class="footer__brand">Delav<br>Prods</p>
+
+        <div class="footer__social">
+            <a class="footer__social-link" href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn">
+                <img class="footer__icon" src="images/logolinkedin.svg" alt="LinkedIn">
+            </a>
+            <a class="footer__social-link" href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                <img class="footer__icon" src="images/logoinstagram.svg" alt="Instagram">
+            </a>
+        </div>
+
+        <p class="footer__location">
+            <span class="footer__label">Location</span><br>
+            Spain
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

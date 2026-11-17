@@ -1,0 +1,293 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", "Poppins", sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding-top: 7rem;
+}
+
+/* --------------------------- ENCABEZADO  -------------------------- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6rem;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 4rem;
+
+    background-color: rgba(20, 20, 20, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.header__logo-img {
+    height: 2.5rem;
+    width: auto;
+    display: block;
+    max-width: 100%;
+}
+
+/* ------------------------------MENU----------------------------*/
+
+.menu__list {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.menu__link {
+    text-decoration: none;
+    position: relative;
+    font-size: 0.75em;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #b3b3b3;
+    transition: color 0.3s;
+}
+
+/* linea verde */
+.menu__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background-color: #d4ff00;
+    transition: width 0.3s;
+}
+
+/* al pasar el ratón */
+.menu__link:hover {
+    color: #ffffff;
+}
+
+.menu__link:hover::after {
+    width: 100%;
+}
+
+/*enlace activo */
+.menu__link--active {
+    color: #ffffff;
+}
+
+.menu__link--active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+                    CARRUSEL
+   ========================================= */
+
+.carrusel {
+    position: relative;
+    padding: 1rem 4rem 3rem;
+}
+
+/* Interruptores escondidos */
+.carrusel__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------- Tira de fotos ---------- */
+
+/* Esconde las fotos que no tocan */
+.carrusel__viewport {
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+/* Tira de fotos */
+.carrusel__track {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+}
+
+/* Cada foto ocupa toda la ventana */
+.carrusel__slide {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.carrusel__link {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.carrusel__img {
+    display: block;
+    width: 100%;
+    height: 70vh;
+    object-fit: cover;
+}
+
+/* Texto encima de la foto, abajo a la izquierda */
+.carrusel__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4rem 2.5rem 2rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+
+.carrusel__title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #b3b3b3;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Controles: flechas y rayitas ---------- */
+
+.carrusel__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+/* Todas las flechas empiezan escondidas */
+.carrusel__button {
+    display: none;
+    font-size: 1.5rem;
+    color: #b3b3b3;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.carrusel__button:hover {
+    color: #d4ff00;
+}
+
+.carrusel__dots {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Cada rayita */
+.carrusel__dot {
+    width: 2rem;
+    height: 2px;
+    background-color: #555555;
+    cursor: pointer;
+    transition: background-color 0.3s, width 0.3s;
+}
+
+.carrusel__dot:hover {
+    background-color: #b3b3b3;
+}
+
+/* ---------- MODO MANUAL (después de hacer clic) ---------- */
+
+/* 1. Mover la tira a la foto elegida */
+#carrusel-1:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(0); }
+#carrusel-2:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(-100%); }
+#carrusel-3:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(-200%); }
+#carrusel-4:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(-300%); }
+
+/* 2. Encender la rayita de la foto elegida */
+#carrusel-1:checked ~ .carrusel__controls .carrusel__dot:nth-child(1),
+#carrusel-2:checked ~ .carrusel__controls .carrusel__dot:nth-child(2),
+#carrusel-3:checked ~ .carrusel__controls .carrusel__dot:nth-child(3),
+#carrusel-4:checked ~ .carrusel__controls .carrusel__dot:nth-child(4) {
+    background-color: #d4ff00;
+    width: 3rem;
+}
+
+/* 3. Enseñar solo las flechas que tocan en esa foto */
+#carrusel-1:checked ~ .carrusel__controls .carrusel__button--en1,
+#carrusel-2:checked ~ .carrusel__controls .carrusel__button--en2,
+#carrusel-3:checked ~ .carrusel__controls .carrusel__button--en3,
+#carrusel-4:checked ~ .carrusel__controls .carrusel__button--en4 {
+    display: block;
+}
+
+/* ---------- MODO AUTOMÁTICO (al cargar la página) ---------- */
+
+/* 1. La tira se mueve sola: 20 segundos la vuelta, 5 por foto */
+#carrusel-auto:checked ~ .carrusel__viewport .carrusel__track {
+    animation: carrusel-pasar 20s ease-in-out infinite;
+}
+
+@keyframes carrusel-pasar {
+    0%, 21%  { transform: translateX(0); }
+    25%, 46% { transform: translateX(-100%); }
+    50%, 71% { transform: translateX(-200%); }
+    75%, 96% { transform: translateX(-300%); }
+    100%     { transform: translateX(0); }
+}
+
+/* 2. Las rayitas se encienden cuando les toca */
+#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot {
+    animation: carrusel-rayita 20s infinite;
+}
+
+#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot:nth-child(2) { animation-delay: 5s; }
+#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot:nth-child(3) { animation-delay: 10s; }
+#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot:nth-child(4) { animation-delay: 15s; }
+
+@keyframes carrusel-rayita {
+    0%, 22%  { background-color: #d4ff00; width: 3rem; }
+    25%, 97% { background-color: #555555; width: 2rem; }
+    100%     { background-color: #d4ff00; width: 3rem; }
+}
+
+/* 3. Las flechas se ven, pero apagadas (no se pueden pulsar) */
+#carrusel-auto:checked ~ .carrusel__controls .carrusel__button--en1 {
+    display: block;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* 4. Pausa al pasar el ratón por encima de la foto */
+.carrusel:has(.carrusel__viewport:hover) .carrusel__track,
+.carrusel:has(.carrusel__viewport:hover) .carrusel__dot {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   RESPONSIVE MOVIL
+   ========================================= */
+@media (max-width: 767px) {
+
+    body {
+        padding-top: 7rem;
+    }
+
+    .header {
+        height: 7rem;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 1.5rem;
+    }
+
+    .menu__list {
+        gap: 1.25rem;
+    }
+
+    .menu__link {
+        font-size: 0.7em;
+    }
+}
