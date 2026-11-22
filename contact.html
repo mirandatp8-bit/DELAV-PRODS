@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLV Prods | Contact</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/png" href="images/logoblanco.png">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!------------------------------ENCABEZADO------------------------------------>
+    <header class="header">
+        <h1 class="header__title">
+            <a class="header__logo" href="index.html">
+                <img class="header__logo-img" src="images/logoblanco.png" alt="Delav Prods">
+            </a>
+        </h1>
+
+        <!--------------------------Enlaces del encabezado-------------------------->
+
+        <nav class="menu">
+            <ul class="menu__list">
+
+                <li class="menu__item">
+                    <a class="menu__link" href="index.html">Home</a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="projects.html">Projects</a>
+                </li>
+
+                <li class="menu__item">
+                    <a class="menu__link" href="services.html">Services</a>
+                </li>
+
+                <li class="menu__item">
+                    <a class="menu__link" href="aboutme.html">About me</a>
+                </li>
+
+                <li class="menu__item">
+                    <a class="menu__link menu__link--active" href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contact">
+
+        <div class="contact__intro">
+            <p class="contact__label">Start a project</p>
+            <h2 class="contact__title">Let's get<br>in touch</h2>
+            <p class="contact__text">Tell me a little about your idea. I'll get back to you within 48 hours.</p>
+            <a class="contact__email" href="mailto:hello@delavprods.com">hello@delavprods.com</a>
+        </div>
+
+        <form class="contact__form" action="#" method="post" enctype="multipart/form-data">
+
+            <div class="contact__fila">
+                <div class="contact__campo">
+                    <label class="contact__campo-label" for="name">Name</label>
+                    <input class="contact__input" type="text" id="name" name="name" required>
+                </div>
+                <div class="contact__campo">
+                    <label class="contact__campo-label" for="lastname">Last name</label>
+                    <input class="contact__input" type="text" id="lastname" name="lastname">
+                </div>
+            </div>
+
+            <div class="contact__campo">
+                <label class="contact__campo-label" for="email">Email address</label>
+                <input class="contact__input" type="email" id="email" name="email" required>
+            </div>
+
+            <div class="contact__campo">
+                <label class="contact__campo-label" for="message">Your message</label>
+                <textarea class="contact__input contact__input--textarea" id="message" name="message"
+                    placeholder="Tell me about your project..." required></textarea>
+            </div>
+
+            <button class="contact__button" type="submit">
+                Send message <span class="contact__arrow">→</span>
+            </button>
+
+        </form>
+
+    </section>
+
+    <div class="cinta">
+        <p>✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM
+            ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦
+            WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦
+            COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM
+            ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦ WEDDINGS ✦ COMMERCIAL ✦ FILM ✦ PHOTOGRAPHY ✦
+            WEDDINGS </p>
+    </div>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+
+        <p class="footer__brand">DELAV<br>PRODS</p>
+
+        <div class="footer__social">
+            <a class="footer__social-link" href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn">
+                <img class="footer__iconlinkedin" src="images/logolinkedin.svg" alt="LinkedIn">
+            </a>
+            <a class="footer__social-link" href="https://www.instagram.com/delav.prods/" target="_blank"
+                aria-label="Instagram">
+                <img class="footer__iconinstagram" src="images/logoinstagram.svg" alt="Instagram">
+            </a>
+        </div>
+
+        <p class="footer__location">
+            <span class="footer__label">Location</span><br>
+            Spain
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
