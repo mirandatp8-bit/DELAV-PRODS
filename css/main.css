@@ -416,8 +416,8 @@ nav a:hover::after {
 .services__title {
   margin-top: 0.5rem;
   padding-bottom: 1.5rem;
-  font-size: 2.5rem;
-  font-weight: 500;
+  font-size: 3.5rem;
+  font-weight: 600;
   border-bottom: 0.0625rem solid var(--color-borde);
 }
 
@@ -438,9 +438,9 @@ nav a:hover::after {
   grid-template-columns: 3.75rem 1fr 1fr;
   align-items: center;
   gap: 1rem;
-  padding: 1.2rem 0;
+  padding: 2rem 1rem;
   border-bottom: 0.0625rem solid var(--color-borde);
-  font-size: 0.75rem;
+  font-size: 1rem;
 }
 
 .services__number {
@@ -450,12 +450,12 @@ nav a:hover::after {
 
 .services__name {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .services__description {
-  color: var(--color-gris);
-  font-size: 0.75rem;
+  color: var(--color-gris-claro);
+  font-size: 0.95rem;
 }
 
 /*-----------------------Let's talk-------------------------*/
