@@ -388,36 +388,70 @@ nav a:hover::after {
 /* =================RESPONSIVE PROJECTS=========================== */
 
 @media (max-width: 768px) {
-
-  .projects {
-    flex-direction: column;
-    gap: 1.875rem;
-    padding: 1.5rem;
-  }
-
-  .projects__filtros {
-    width: 100%;
+  /* Logo a la izquierda, hamburguesa a la derecha */
+  .header {
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding-top: 0;
+    justify-content: space-between;
+    padding: 0 1.5rem;
   }
 
-  .projects__filter-title {
-    width: 100%;
+  .header__logo-img {
+    height: 2rem;
+    margin-top: 0;
   }
 
-  .projects__header {
+  /* El botón: aparece y coloca las 3 rayitas en columna */
+  .menu-toggle {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 
-  .projects__grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* Cada rayita */
+  .menu-toggle__line {
+    display: block;
+    width: 100%;
+    height: 0.125rem;
+    background-color: #ffffff;
   }
 
-} 
+  /* El menú: escondido y colocado debajo del header */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 2rem 0;
+    background-color: rgba(20, 20, 20, 0.95);
+  }
+
+  /* Cuando JavaScript le pone la clase is-open → se ve */
+  .menu.is-open {
+    display: block;
+  }
+
+  /* Los enlaces, uno debajo de otro */
+  .menu__list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .menu__link {
+    font-size: 0.9em;
+  }
+}
+
+.menu-toggle {
+  display: none;
+}
 
 /* =========================================
                     SERVICIOS
@@ -610,20 +644,69 @@ nav a:hover::after {
 
 /*-------------------Responsive movil----------------*/
 @media (max-width: 768px) {
-  .about {
+  /* Logo a la izquierda, hamburguesa a la derecha */
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+  }
+
+  .header__logo-img {
+    height: 2rem;
+    margin-top: 0;
+  }
+
+  /* El botón: aparece y coloca las 3 rayitas en columna */
+  .menu-toggle {
+    display: flex;
     flex-direction: column;
-    gap: 3.75rem;
-    padding: 3.75rem 1.5rem;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 
-  .about__media,
-  .about__content {
+  /* Cada rayita */
+  .menu-toggle__line {
+    display: block;
     width: 100%;
+    height: 0.125rem;
+    background-color: #ffffff;
   }
 
-  .about__title {
-    font-size: 2.125rem;
+  /* El menú: escondido y colocado debajo del header */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 2rem 0;
+    background-color: rgba(20, 20, 20, 0.95);
   }
+
+  /* Cuando JavaScript le pone la clase is-open → se ve */
+  .menu.is-open {
+    display: block;
+  }
+
+  /* Los enlaces, uno debajo de otro */
+  .menu__list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .menu__link {
+    font-size: 0.9em;
+  }
+}
+
+.menu-toggle {
+  display: none;
 }
 
 /* =========================================
@@ -653,29 +736,29 @@ nav a:hover::after {
 /*-------------------Textos izquierda---------------*/
 .contact__label {
   text-transform: uppercase;
-  letter-spacing: 0.125rem;
-  font-size: 0.625rem;
+  letter-spacing: 0.225rem;
+  font-size: 0.825rem;
   color: var(--color-gris-claro);
   margin: 0 0 1rem;
 }
 
 .contact__title {
-  font-size: 5rem;
+  font-size: 6rem;
   font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.125rem;
+  letter-spacing: 0.225rem;
   color: var(--color-blanco);
   margin: 0 0 2.5rem;
 }
 
 .contact__text {
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   color: var(--color-gris-claro);
   margin: 0 0 1.5rem;
 }
 
 .contact__email {
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   color: var(--color-blanco);
   text-decoration: none;
 }
@@ -698,8 +781,8 @@ nav a:hover::after {
   display: block;
   text-transform: uppercase;
   letter-spacing: 0.0625rem;
-  font-size: 0.5625rem;
-  color: var(--color-gris-claro);
+  font-size: 0.625rem;
+  color: var(--color-blanco);
   margin-bottom: 0.75rem;
 }
 
@@ -753,25 +836,69 @@ nav a:hover::after {
 
 /*-------------------Responsive movil----------------*/
 @media (max-width: 768px) {
-  .contact {
-    flex-direction: column;
-    padding: 5rem 1.5rem;
+  /* Logo a la izquierda, hamburguesa a la derecha */
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 1.5rem;
   }
 
-  .contact__intro,
-  .contact__form {
-    width: 100%;
+  .header__logo-img {
+    height: 2rem;
     margin-top: 0;
   }
 
-  .contact__title {
-    font-size: 3.25rem;
+  /* El botón: aparece y coloca las 3 rayitas en columna */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 
-  .contact__row {
-    flex-direction: column;
-    gap: 0;
+  /* Cada rayita */
+  .menu-toggle__line {
+    display: block;
+    width: 100%;
+    height: 0.125rem;
+    background-color: #ffffff;
   }
+
+  /* El menú: escondido y colocado debajo del header */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 2rem 0;
+    background-color: rgba(20, 20, 20, 0.95);
+  }
+
+  /* Cuando JavaScript le pone la clase is-open → se ve */
+  .menu.is-open {
+    display: block;
+  }
+
+  /* Los enlaces, uno debajo de otro */
+  .menu__list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .menu__link {
+    font-size: 0.9em;
+  }
+}
+
+.menu-toggle {
+  display: none;
 }
 
  /* =========================================
@@ -839,38 +966,68 @@ nav a:hover::after {
 /* =========================================
    RESPONSIVE MOVIL
    ========================================= */
-@media (max-width: 768px) {
+ @media (max-width: 768px) {
+  /* Logo a la izquierda, hamburguesa a la derecha */
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+  }
 
-    body {
-        padding-top: 5rem;
-    }
+  .header__logo-img {
+    height: 2rem;
+    margin-top: 0;
+  }
 
-    .header {
-        height: 5rem;
-        flex-direction: column;
-        justify-content: center;
-        padding: 2rem 1.5rem;
-    }
+  /* El botón: aparece y coloca las 3 rayitas en columna */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
 
-    .header__logo-img {
-        height: 2rem;
-        margin-top: 1rem;
-    }
+  /* Cada rayita */
+  .menu-toggle__line {
+    display: block;
+    width: 100%;
+    height: 0.125rem;
+    background-color: #ffffff;
+  }
 
+  /* El menú: escondido y colocado debajo del header */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 2rem 0;
+    background-color: rgba(20, 20, 20, 0.95);
+  }
 
-    .menu__list {
-        gap: 1.25rem;
-    }
+  /* Cuando JavaScript le pone la clase is-open → se ve */
+  .menu.is-open {
+    display: block;
+  }
 
-    .menu__link {
-        font-size: 0.6em;
-    }
+  /* Los enlaces, uno debajo de otro */
+  .menu__list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
 
-    .carrusel {
-        padding: 1rem 1.5rem 3rem;
-    }
+  .menu__link {
+    font-size: 0.9em;
+  }
+}
 
-   .carrusel__img {
-        height: 40vh;
-    }
+.menu-toggle {
+  display: none;
 }
