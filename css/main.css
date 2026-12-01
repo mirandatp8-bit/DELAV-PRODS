@@ -94,6 +94,12 @@ main {
     transition: width 0.3s;
 }
 
+/*menu hamburguesa oculto*/
+
+.menu-toggle {
+  display: none;
+}
+
 /* al pasar el ratón la linea se mueve */
 nav a {
   position: relative;
@@ -449,10 +455,6 @@ nav a:hover::after {
   }
 }
 
-.menu-toggle {
-  display: none;
-}
-
 /* =========================================
                     SERVICIOS
    ========================================= */
@@ -705,10 +707,6 @@ nav a:hover::after {
   }
 }
 
-.menu-toggle {
-  display: none;
-}
-
 /* =========================================
                     CONTACT
    ========================================= */
@@ -897,10 +895,6 @@ nav a:hover::after {
   }
 }
 
-.menu-toggle {
-  display: none;
-}
-
  /* =========================================
             CINTA EN MOVIMIENTO
    ========================================= */
@@ -1026,8 +1020,4 @@ nav a:hover::after {
   .menu__link {
     font-size: 0.9em;
   }
-}
-
-.menu-toggle {
-  display: none;
 }
