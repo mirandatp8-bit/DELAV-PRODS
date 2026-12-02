@@ -26,6 +26,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
 }
 
 main {
@@ -139,13 +140,6 @@ nav a:hover::after {
     padding: 1rem 4rem 3rem;
 }
 
-/* Interruptores escondidos */
-.carrusel__radio {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
 /* ---------- Tira de fotos ---------- */
 
 /* Esconde las fotos que no tocan */
@@ -209,13 +203,16 @@ nav a:hover::after {
     margin-top: 1.5rem;
 }
 
-/* Todas las flechas empiezan escondidas */
+/* Flechas anterior y siguiente */
 .carrusel__button {
-    display: none;
+    display: block;
     font-size: 1.5rem;
     color: var(--color-gris-claro);
     cursor: pointer;
     transition: color 0.3s;
+    background: none;
+    border: none;
+    font-family: inherit;
 }
 
 .carrusel__button:hover {
@@ -234,78 +231,19 @@ nav a:hover::after {
     background-color: var(--color-gris);
     cursor: pointer;
     transition: background-color 0.3s, width 0.3s;
+    border:none;
+    padding: 0;
 }
 
 .carrusel__dot:hover {
     background-color: var(--color-gris-claro);
 }
 
-/* ---------- MODO MANUAL (despues de hacer clic) ---------- */
-
-/* 1. Mover la tira a la foto elegida */
-#carrusel-1:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(0); }
-#carrusel-2:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(-100%); }
-#carrusel-3:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(-200%); }
-#carrusel-4:checked ~ .carrusel__viewport .carrusel__track { transform: translateX(-300%); }
-
-/* 2. Encender la rayita de la foto elegida */
-#carrusel-1:checked ~ .carrusel__controls .carrusel__dot:nth-child(1),
-#carrusel-2:checked ~ .carrusel__controls .carrusel__dot:nth-child(2),
-#carrusel-3:checked ~ .carrusel__controls .carrusel__dot:nth-child(3),
-#carrusel-4:checked ~ .carrusel__controls .carrusel__dot:nth-child(4) {
+/* Rayita de la foto que se está viendo (la pone JS) */
+.carrusel__dot--active,
+.carrusel__dot--active:hover {
     background-color: var(--color-verde);
     width: 3rem;
-}
-
-/* 3. Enseñar solo las flechas que tocan en esa foto */
-#carrusel-1:checked ~ .carrusel__controls .carrusel__button--en1,
-#carrusel-2:checked ~ .carrusel__controls .carrusel__button--en2,
-#carrusel-3:checked ~ .carrusel__controls .carrusel__button--en3,
-#carrusel-4:checked ~ .carrusel__controls .carrusel__button--en4 {
-    display: block;
-}
-
-/* ---------- MODO AUTOMÁTICO (al cargar la página) ---------- */
-
-/* 1. La tira se mueve sola: 20 segundos la vuelta, 5 por foto */
-#carrusel-auto:checked ~ .carrusel__viewport .carrusel__track {
-    animation: carrusel-pasar 20s ease-in-out infinite;
-}
-
-@keyframes carrusel-pasar {
-    0%, 21%  { transform: translateX(0); }
-    25%, 46% { transform: translateX(-100%); }
-    50%, 71% { transform: translateX(-200%); }
-    75%, 96% { transform: translateX(-300%); }
-    100%     { transform: translateX(0); }
-}
-
-/* 2. Las rayitas se encienden cuando les toca */
-#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot {
-    animation: carrusel-rayita 20s infinite;
-}
-
-#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot:nth-child(2) { animation-delay: 5s; }
-#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot:nth-child(3) { animation-delay: 10s; }
-#carrusel-auto:checked ~ .carrusel__controls .carrusel__dot:nth-child(4) { animation-delay: 15s; }
-
-@keyframes carrusel-rayita {
-    0%, 22%  { background-color: var(--color-verde); width: 3rem; }
-    25%, 97% { background-color: var(--color-gris); width: 2rem; }
-    100%     { background-color: var(--color-verde); width: 3rem; }
-}
-
-/* 3. Las flechas se ven, pero apagadas (no se pueden pulsar) */
-#carrusel-auto:checked ~ .carrusel__controls .carrusel__button--en1 {
-    display: block;
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-/* 4. Pausa al pasar el ratón por encima de la foto */
-.carrusel:has(.carrusel__viewport:hover) .carrusel__track,
-.carrusel:has(.carrusel__viewport:hover) .carrusel__dot {
-    animation-play-state: paused;
 }
 
 /* =========================================
